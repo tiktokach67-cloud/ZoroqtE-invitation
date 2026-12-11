@@ -55,7 +55,7 @@ const StorefrontLayout: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollManager />
         <Routes>
           {/* Standalone Routes (no storefront header/footer) */}

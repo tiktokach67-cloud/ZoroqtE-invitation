@@ -50,10 +50,8 @@ export const DashboardPage: React.FC = () => {
   const totalGiftUsd = guests.reduce((acc, g) => acc + g.giftUsd, 0);
 
   const copyInviteLink = (guestName?: string, id = 'main') => {
-    const isLocal =
-      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const origin = isLocal ? window.location.origin : 'https://ZoroqtE-invitation.com';
-    const base = `${origin}/templates/hero-preview`;
+    const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const base = `${window.location.origin}${basePath}/templates/hero-preview`;
     const url = guestName ? `${base}?guest=${encodeURIComponent(guestName)}` : base;
     navigator.clipboard?.writeText(url);
     setCopiedId(id);

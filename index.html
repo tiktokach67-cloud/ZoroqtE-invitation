@@ -3,16 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://ZoroqtE-invitation.com/" />
-    <title>Zoroqt - Free Digital Wedding Invitations - ZoroqtE-invitation.com</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Zoroqt - Free Digital Wedding Invitations</title>
     <meta
       name="description"
-      content="ធៀបការអាពាហ៍ពិពាហ៍ខ្មែរឌីជីថលប្រើប្រាស់ដោយឥតគិតថ្លៃ ១០០% — ចែករំលែកអនឡាញ តាមដានការឆ្លើយតប ឬបញ្ជាទិញធៀបបោះពុម្ពប្រណិតនៅលើ ZoroqtE-invitation.com។"
+      content="ធៀបការអាពាហ៍ពិពាហ៍ខ្មែរឌីជីថលប្រើប្រាស់ដោយឥតគិតថ្លៃ ១០០% — ចែករំលែកអនឡាញ តាមដានការឆ្លើយតប ឬបញ្ជាទិញធៀបបោះពុម្ពប្រណិត។"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Zoroqt" />
-    <meta property="og:url" content="https://ZoroqtE-invitation.com/" />
+    <meta property="og:url" content="https://tiktokach67-cloud.github.io/ZoroqtE-invitation/" />
     <meta property="og:title" content="Zoroqt — ធៀបការអាពាហ៍ពិពាហ៍ខ្មែរ (Free Digital E-Invitation)" />
     <meta
       property="og:description"
@@ -27,8 +26,11 @@
         var p = params.get('p');
         if (p) {
           params.delete('p');
+          var repoPrefix = '/ZoroqtE-invitation';
+          var base = window.location.pathname.indexOf(repoPrefix) === 0 ? repoPrefix : '';
           var rest = params.toString();
-          var target = p + (rest ? (p.indexOf('?') >= 0 ? '&' : '?') + rest : '') + window.location.hash;
+          var target =
+            base + p + (rest ? (p.indexOf('?') >= 0 ? '&' : '?') + rest : '') + window.location.hash;
           window.history.replaceState(null, '', target);
         }
       })();

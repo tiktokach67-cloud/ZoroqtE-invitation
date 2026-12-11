@@ -4,17 +4,24 @@
     <meta charset="utf-8" />
     <title>Zoroqt - Digital E-invitation</title>
     <script>
-      // GitHub Pages SPA redirect for custom domain ZoroqtE-invitation.com (root base)
-      var l = window.location;
-      l.replace(
-        l.protocol +
-          '//' +
-          l.hostname +
-          (l.port ? ':' + l.port : '') +
-          '/?p=' +
-          encodeURIComponent(l.pathname + l.search) +
-          l.hash
-      );
+      // GitHub Pages SPA redirect for /ZoroqtE-invitation/ subpath (and custom domain fallback)
+      (function () {
+        var l = window.location;
+        var repoPrefix = '/ZoroqtE-invitation';
+        var hasPrefix = l.pathname.indexOf(repoPrefix) === 0;
+        var base = hasPrefix ? repoPrefix : '';
+        var subPath = hasPrefix ? l.pathname.slice(repoPrefix.length) || '/' : l.pathname;
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            base +
+            '/?p=' +
+            encodeURIComponent(subPath + l.search) +
+            l.hash
+        );
+      })();
     </script>
   </head>
   <body></body>
