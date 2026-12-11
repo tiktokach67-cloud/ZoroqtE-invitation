@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Google Sans", "Kantumruy Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-khmer-title: "Moul", "Kantumruy Pro", serif;
+
+  --lp-bg: #fdfaf5;
+  --lp-bg-elevated: #f7efe5;
+  --lp-bg-card: #ffffff;
+  --lp-gold: #9b7763;
+  --lp-gold-light: #b8977f;
+  --lp-gold-dark: #7d5d4c;
+  --lp-gold-muted: #8a7051;
+  --lp-text: #4a3f35;
+  --lp-text-muted: #786c61;
+  --lp-text-subtle: #a89a8c;
+  --lp-border: rgba(154, 119, 86, 0.18);
+  --lp-border-strong: rgba(154, 119, 86, 0.35);
+  --lp-glass-bg: rgba(253, 250, 245, 0.85);
+  --lp-drawer-bg: rgba(252, 247, 240, 0.98);
+  --lp-glass-border: rgba(154, 119, 86, 0.12);
+  --lp-card-shadow: 0 1px 3px rgba(74, 63, 53, 0.04), 0 0 0 1px rgba(154, 119, 86, 0.06);
+  --lp-card-shadow-hover: 0 10px 30px rgba(74, 63, 53, 0.09), 0 0 0 1px rgba(154, 119, 86, 0.18);
+  --lp-vignette-center: rgba(255, 253, 246, 0.75);
+  --lp-vignette-edge: rgba(233, 221, 195, 0.6);
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  background-color: var(--lp-bg);
+  color: var(--lp-text);
+}
+
+.hero-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.lp-heading {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.28;
+}
+
+html[lang="km"] .lp-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.lp-heading-light {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.lp-card {
+  border: 1px solid var(--lp-border);
+  background: var(--lp-bg-card);
+  box-shadow: var(--lp-card-shadow);
+  border-radius: 1rem;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lp-card:hover {
+  box-shadow: var(--lp-card-shadow-hover);
+  border-color: var(--lp-border-strong);
+}
+
+.lp-btn-gold {
+  color: #fff;
+  background: linear-gradient(135deg, #b8977f, #9b7763);
+  border-radius: 0.625rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  display: inline-flex;
+  box-shadow: 0 6px 18px rgba(155, 119, 99, 0.22);
+}
+
+.lp-btn-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
+}
+
+.lp-btn-outline {
+  border: 1px solid var(--lp-border-strong);
+  color: var(--lp-gold);
+  background: transparent;
+  border-radius: 0.625rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+  display: inline-flex;
+}
+
+.lp-btn-outline:hover {
+  border-color: var(--lp-gold);
+  background: rgba(155, 119, 99, 0.06);
+}
+
+.lp-section-divider {
+  background: linear-gradient(to right, transparent, var(--lp-gold), transparent);
+  opacity: 0.16;
+  pointer-events: none;
+  height: 1px;
+  width: 100%;
+}
+
+/* Khmer ornamental subtle hero wallpaper */
+.khmer-hero-pattern {
+  background-color: #ece4d7;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 30% 45%, rgba(253, 250, 245, 0.72), transparent 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='220' viewBox='0 0 180 220' fill='none'%3E%3Cg stroke='%239b7763' stroke-opacity='0.11' stroke-width='1.3'%3E%3Cpath d='M90 12 C102 32 118 44 118 66 C118 84 104 96 90 110 C76 96 62 84 62 66 C62 44 78 32 90 12 Z'/%3E%3Cpath d='M90 26 C98 40 107 50 107 65 C107 78 99 86 90 96 C81 86 73 78 73 65 C73 50 82 40 90 26 Z'/%3E%3Cpath d='M62 66 C44 58 28 68 28 86 C28 104 48 112 68 110'/%3E%3Cpath d='M118 66 C136 58 152 68 152 86 C152 104 132 112 112 110'/%3E%3Cline x1='82' y1='110' x2='82' y2='184'/%3E%3Cline x1='90' y1='110' x2='90' y2='184'/%3E%3Cline x1='98' y1='110' x2='98' y2='184'/%3E%3Ccircle cx='45' cy='195' r='16'/%3E%3Ccircle cx='45' cy='195' r='8'/%3E%3Ccircle cx='90' cy='195' r='16'/%3E%3Ccircle cx='90' cy='195' r='8'/%3E%3Ccircle cx='135' cy='195' r='16'/%3E%3Ccircle cx='135' cy='195' r='8'/%3E%3Cline x1='0' y1='174' x2='180' y2='174'/%3E%3Cline x1='0' y1='216' x2='180' y2='216'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Horizontal template carousels */
+.template-scroll-rail {
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.template-scroll-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.template-scroll-rail > * {
+  scroll-snap-align: start;
+}
+
+/* Phone Mockup */
+.phone-shell {
+  position: relative;
+  width: 312px;
+  height: 642px;
+  border-radius: 52px;
+  background: linear-gradient(160deg, #2e2e32, #18181b);
+  padding: 11px;
+  box-shadow:
+    0 28px 60px -12px rgba(45, 35, 25, 0.36),
+    0 0 0 1.5px #3f3f46,
+    inset 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 42px;
+  overflow: hidden;
+  background: #ece5d8;
+}
+
+.phone-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #09090b;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Custom Design 2-Step Flow */
+.flow-box {
+  position: relative;
+  display: flex;
+  width: 12.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 2.75rem 1.25rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--lp-border);
+  background: var(--lp-bg-card);
+  box-shadow: var(--lp-card-shadow);
+  color: var(--lp-text);
+  text-align: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flow-box:hover {
+  border-color: var(--lp-gold);
+  box-shadow: var(--lp-card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.flow-badge {
+  position: absolute;
+  top: -0.85rem;
+  left: -0.85rem;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--lp-gold);
+  box-shadow: var(--lp-card-shadow);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .flow-box {
+    width: 9rem;
+    padding: 1.85rem 0.9rem;
+  }
+}
+
+@keyframes floatSparkle {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
+}
+
+.animate-sparkle {
+  animation: floatSparkle 3.5s ease-in-out infinite;
+}

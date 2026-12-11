@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+*.local
+
+# Exclude personal local workspace files from GitHub repository
+*.xlsx
+*.xls
+*.csv
+pic/
