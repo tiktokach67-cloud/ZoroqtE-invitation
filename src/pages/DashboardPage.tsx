@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   Check,
   Copy,
@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { FlagIcon, ZoroqtLogo } from '../components/BrandAssets';
 import { SmartImage } from '../components/SmartImage';
-import { useApp } from '../context/AppContext';
+import { encodeSharePayload, useApp } from '../context/AppContext';
 import { DIGITAL_TEMPLATES } from '../data/catalog';
 import { HeroPreviewCard } from './HeroPreviewPage';
 
@@ -40,19 +40,28 @@ export const DashboardPage: React.FC = () => {
   const [newGuestSide, setNewGuestSide] = useState<'Groom' | 'Bride'>('Groom');
   const [newGuestGift, setNewGuestGift] = useState('');
 
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
+  const displayName = user?.name || 'Zoroqt Studio';
+  const displayEmail = user?.email || 'free@zoroqte-invitation.com';
 
   const confirmedCount = guests
     .filter((g) => g.status === 'Confirmed')
     .reduce((acc, g) => acc + g.guestsCount, 0);
   const totalGiftUsd = guests.reduce((acc, g) => acc + g.giftUsd, 0);
 
+  const buildShareQuery = (guestName?: string) => {
+    const params = new URLSearchParams();
+    params.set('template', eventConfig.templateUuid);
+    const encoded = encodeSharePayload(eventConfig);
+    if (encoded) params.set('d', encoded);
+    if (guestName) params.set('guest', guestName);
+    return params.toString();
+  };
+
   const copyInviteLink = (guestName?: string, id = 'main') => {
     const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
-    const base = `${window.location.origin}${basePath}/templates/hero-preview`;
-    const url = guestName ? `${base}?guest=${encodeURIComponent(guestName)}` : base;
+    const url = `${window.location.origin}${basePath}/templates/hero-preview?${buildShareQuery(
+      guestName
+    )}`;
     navigator.clipboard?.writeText(url);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
@@ -82,7 +91,7 @@ export const DashboardPage: React.FC = () => {
               <ZoroqtLogo className="w-[165px] sm:w-[195px]" />
             </Link>
             <span className="hidden rounded-full border border-[#e6dccf] bg-[#f7f1e8] px-3 py-1 text-xs font-semibold text-[#8c6b53] sm:inline-flex">
-              Studio Dashboard
+              Free Studio
             </span>
           </div>
 
@@ -105,35 +114,37 @@ export const DashboardPage: React.FC = () => {
             </Link>
 
             <div className="hidden text-right md:block">
-              <div className="text-xs font-bold text-[#3d332a]">{user.name}</div>
-              <div className="text-[11px] text-[#8a7c6f]">{user.email}</div>
+              <div className="text-xs font-bold text-[#3d332a]">{displayName}</div>
+              <div className="text-[11px] text-[#8a7c6f]">{displayEmail}</div>
             </div>
 
-            <button
-              type="button"
-              onClick={logout}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#9b7763] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#876552]"
-            >
-              <LogOut className="size-3.5" />
-              <span>{locale === 'km' ? 'ចាកចេញ' : 'Log out'}</span>
-            </button>
+            {user && (
+              <button
+                type="button"
+                onClick={logout}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#9b7763] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#876552]"
+              >
+                <LogOut className="size-3.5" />
+                <span>{locale === 'km' ? 'ចាកចេញ' : 'Log out'}</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
 
       <div className="mx-auto max-w-[1340px] px-5 py-8 sm:px-8">
-        {/* Welcome Banner & Stats */}
+        {/* Welcome Banner & Actions */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="lp-heading text-2xl font-bold text-[#3d3228] sm:text-3xl">
               {locale === 'km'
-                ? `សូមស្វាគមន៍, ${user.name}!`
-                : `Welcome back, ${user.name}!`}
+                ? `សូមស្វាគមន៍, ${displayName}!`
+                : `Welcome back, ${displayName}!`}
             </h1>
             <p className="mt-1 text-sm text-[#786c61]">
               {locale === 'km'
-                ? 'គ្រប់គ្រងធៀបអញ្ជើញឌីជីថល បញ្ជីឈ្មោះភ្ញៀវ RSVP និងចំណងដៃរបស់អ្នកនៅទីនេះ។'
-                : 'Customize your live digital wedding invitation, guest links, RSVPs, and wedding gifts.'}
+                ? 'គំរូធៀបទាំង ២២ ម៉ូតគឺឥតគិតថ្លៃ ១០០% — ជ្រើសរើសម៉ូត កែព័ត៌មាន និងចម្លងតំណភ្ជាប់ផ្ញើជូនភ្ញៀវបានភ្លាមៗ!'
+                : 'All 22 templates are 100% free — switch designs, customize your details, and share personalized guest links!'}
             </p>
           </div>
 
@@ -158,7 +169,10 @@ export const DashboardPage: React.FC = () => {
                     : 'Copy Invite Link'}
               </span>
             </button>
-            <Link to="/templates/hero-preview" className="lp-btn-gold">
+            <Link
+              to={`/templates/hero-preview?${buildShareQuery()}`}
+              className="lp-btn-gold"
+            >
               <ExternalLink className="size-4" />
               <span>{locale === 'km' ? 'បើកមើលធៀបផ្ទាល់' : 'Open Live Invitation'}</span>
             </Link>
@@ -167,15 +181,20 @@ export const DashboardPage: React.FC = () => {
 
         {/* 4 Metric Cards */}
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="lp-card p-4.5">
+          <div className="lp-card min-w-0 p-4.5">
             <div className="flex items-center justify-between text-xs font-semibold text-[#8a7c6f]">
               <span>{locale === 'km' ? 'ម៉ូតធៀបកំពុងប្រើ' : 'Active Template'}</span>
-              <Sparkles className="size-4 text-[#9b7763]" />
+              <Sparkles className="size-4 shrink-0 text-[#9b7763]" />
             </div>
-            <div className="mt-2 text-lg font-bold text-[#3d3228]">
+            <div
+              title={eventConfig.templateName}
+              className="mt-2 truncate text-lg font-bold text-[#3d3228]"
+            >
               {eventConfig.templateName}
             </div>
-            <div className="mt-0.5 text-[11px] text-emerald-700">● Published &amp; Online</div>
+            <div className="mt-0.5 text-[11px] font-medium text-emerald-700">
+              ● Free &amp; Published Online
+            </div>
           </div>
 
           <div className="lp-card p-4.5">
@@ -246,24 +265,76 @@ export const DashboardPage: React.FC = () => {
             }`}
           >
             <Sparkles className="size-4" />
-            <span>{locale === 'km' ? 'ផ្លាស់ប្តូរម៉ូតធៀប' : 'Switch Template'}</span>
+            <span>
+              {locale === 'km' ? 'ផ្លាស់ប្តូរម៉ូតធៀប (២២ ម៉ូតឥតគិតថ្លៃ)' : 'Switch Template (22 Free)'}
+            </span>
           </button>
         </div>
 
-        {/* TAB 1: LIVE INVITATION EDITOR + PHONE PREVIEW */}
+        {/* TAB 1: LIVE INVITATION EDITOR + DYNAMIC PHONE PREVIEW */}
         {tab === 'editor' && (
           <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lp-card space-y-4 p-6 lg:col-span-7">
-              <h2 className="text-lg font-bold text-[#3d3228]">
-                {locale === 'km'
-                  ? 'ព័ត៌មានពិធីមង្គលអាពាហ៍ពិពាហ៍ (កែផ្ទាល់)'
-                  : 'Wedding Celebration Details (Live Sync)'}
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#efe7dc] pb-4">
+                <h2 className="text-lg font-bold text-[#3d3228]">
+                  {locale === 'km'
+                    ? 'ព័ត៌មានកម្មវិធីមង្គល (កែផ្ទាល់)'
+                    : 'Celebration Details (Live Sync)'}
+                </h2>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
+                {/* Quick Template Switcher Dropdown right inside Editor */}
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-[#786c61]">
+                    {locale === 'km' ? 'ម៉ូតធៀប:' : 'Design:'}
+                  </span>
+                  <select
+                    aria-label="Active template design"
+                    value={eventConfig.templateUuid}
+                    onChange={(e) => {
+                      const found = DIGITAL_TEMPLATES.find((t) => t.uuid === e.target.value);
+                      if (found) {
+                        updateEventConfig({
+                          templateUuid: found.uuid,
+                          templateName: found.name,
+                        });
+                      }
+                    }}
+                    className="h-9 rounded-xl border border-[#dfd5c6] bg-[#faf6f0] px-3 text-xs font-bold text-[#4a3f35] focus:border-[#9b7763] focus:outline-none"
+                  >
+                    {DIGITAL_TEMPLATES.map((tmpl) => (
+                      <option key={tmpl.uuid} value={tmpl.uuid}>
+                        {tmpl.name} — Free
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Monogram + Names */}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-6">
+                <div className="col-span-1">
+                  <label className="block text-xs font-bold text-[#6e5d4f]">អក្សរកាត់ ១</label>
+                  <input
+                    type="text"
+                    maxLength={3}
+                    value={eventConfig.monogramInitial}
+                    onChange={(e) => updateEventConfig({ monogramInitial: e.target.value })}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-center text-sm font-bold focus:border-[#9b7763] focus:outline-none"
+                  />
+                </div>
+                <div className="col-span-1">
+                  <label className="block text-xs font-bold text-[#6e5d4f]">អក្សរកាត់ ២</label>
+                  <input
+                    type="text"
+                    maxLength={3}
+                    value={eventConfig.monogramSecond}
+                    onChange={(e) => updateEventConfig({ monogramSecond: e.target.value })}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-center text-sm font-bold focus:border-[#9b7763] focus:outline-none"
+                  />
+                </div>
+                <div className="col-span-2">
                   <label className="block text-xs font-bold text-[#6e5d4f]">
-                    {locale === 'km' ? 'ឈ្មោះកូនប្រុស' : 'Groom Name'}
+                    {locale === 'km' ? 'ឈ្មោះកូនប្រុស / ម្ចាស់កម្មវិធី' : 'Groom / Host 1'}
                   </label>
                   <input
                     type="text"
@@ -272,9 +343,9 @@ export const DashboardPage: React.FC = () => {
                     className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-sm focus:border-[#9b7763] focus:outline-none"
                   />
                 </div>
-                <div>
+                <div className="col-span-2">
                   <label className="block text-xs font-bold text-[#6e5d4f]">
-                    {locale === 'km' ? 'ឈ្មោះកូនស្រី' : 'Bride Name'}
+                    {locale === 'km' ? 'ឈ្មោះកូនស្រី / ម្ចាស់កម្មវិធី' : 'Bride / Host 2'}
                   </label>
                   <input
                     type="text"
@@ -310,16 +381,29 @@ export const DashboardPage: React.FC = () => {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-[#6e5d4f]">
-                  {locale === 'km' ? 'កាលបរិច្ឆេទកម្មវិធី' : 'Event Date'}
-                </label>
-                <input
-                  type="text"
-                  value={eventConfig.dateText}
-                  onChange={(e) => updateEventConfig({ dateText: e.target.value })}
-                  className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-sm focus:border-[#9b7763] focus:outline-none"
-                />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-bold text-[#6e5d4f]">
+                    {locale === 'km' ? 'កាលបរិច្ឆេទសុរិយគតិ' : 'Event Date'}
+                  </label>
+                  <input
+                    type="text"
+                    value={eventConfig.dateText}
+                    onChange={(e) => updateEventConfig({ dateText: e.target.value })}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-sm focus:border-[#9b7763] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#6e5d4f]">
+                    {locale === 'km' ? 'កាលបរិច្ឆេទចន្ទគតិខ្មែរ' : 'Buddhist Calendar Date'}
+                  </label>
+                  <input
+                    type="text"
+                    value={eventConfig.buddhistDateText}
+                    onChange={(e) => updateEventConfig({ buddhistDateText: e.target.value })}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-sm focus:border-[#9b7763] focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div>
@@ -334,9 +418,40 @@ export const DashboardPage: React.FC = () => {
                 />
               </div>
 
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-bold text-[#6e5d4f]">Google Maps URL</label>
+                  <input
+                    type="text"
+                    value={eventConfig.mapUrl}
+                    onChange={(e) => updateEventConfig({ mapUrl: e.target.value })}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-xs focus:border-[#9b7763] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#6e5d4f]">ABA Account Name</label>
+                  <input
+                    type="text"
+                    value={eventConfig.abaAccountName}
+                    onChange={(e) => updateEventConfig({ abaAccountName: e.target.value })}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-xs focus:border-[#9b7763] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#6e5d4f]">ABA Number</label>
+                  <input
+                    type="text"
+                    value={eventConfig.abaAccountNumber}
+                    onChange={(e) => updateEventConfig({ abaAccountNumber: e.target.value })}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#e5dccf] bg-[#fdfbf8] px-3 text-xs focus:border-[#9b7763] focus:outline-none"
+                  />
+                </div>
+              </div>
+
               <div className="rounded-2xl border border-[#ebe3d6] bg-[#f8f3eb] p-4 text-xs text-[#6d5e50]">
-                ✓ All edits auto-save immediately and update your live invitation preview on the
-                right and at <code>/templates/hero-preview</code>.
+                ✓ Every copied guest link encodes your selected template (
+                <strong>{eventConfig.templateName}</strong>) and custom event text right in the
+                URL, so guests on any phone see your exact invitation design!
               </div>
             </div>
 
@@ -344,7 +459,7 @@ export const DashboardPage: React.FC = () => {
               <div className="phone-shell">
                 <div className="phone-screen">
                   <div className="phone-island" />
-                  <HeroPreviewCard embedded />
+                  <HeroPreviewCard embedded templateOverride={eventConfig.templateUuid} />
                 </div>
               </div>
             </div>
@@ -360,7 +475,9 @@ export const DashboardPage: React.FC = () => {
             >
               <div className="min-w-[220px] flex-1">
                 <label className="block text-xs font-bold text-[#6e5d4f]">
-                  {locale === 'km' ? 'ឈ្មោះភ្ញៀវកិត្តិយស (សម្រាប់ដាក់លើក្របសំបុត្រ)' : 'Honored Guest Name (shown on cover plaque)'}
+                  {locale === 'km'
+                    ? 'ឈ្មោះភ្ញៀវកិត្តិយស (សម្រាប់ដាក់លើក្របសំបុត្រ)'
+                    : 'Honored Guest Name (shown on cover plaque)'}
                 </label>
                 <input
                   type="text"
@@ -450,7 +567,7 @@ export const DashboardPage: React.FC = () => {
                               <span>{copiedId === g.id ? 'Copied!' : 'Copy Link'}</span>
                             </button>
                             <Link
-                              to={`/templates/hero-preview?guest=${encodeURIComponent(g.name)}`}
+                              to={`/templates/hero-preview?${buildShareQuery(g.name)}`}
                               className="inline-flex size-8 items-center justify-center rounded-xl border border-[#e3d9cc] bg-white text-[#5b4d40] hover:border-[#9b7763]"
                               title="Open personalized invite"
                             >
@@ -479,12 +596,12 @@ export const DashboardPage: React.FC = () => {
         {tab === 'templates' && (
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {DIGITAL_TEMPLATES.map((tmpl) => {
-              const isSelected = eventConfig.templateName === tmpl.name;
+              const isSelected = eventConfig.templateUuid === tmpl.uuid;
               return (
                 <div
                   key={tmpl.uuid}
                   className={`lp-card flex flex-col p-2.5 ${
-                    isSelected ? 'ring-2 ring-[#9b7763]' : ''
+                    isSelected ? 'ring-2 ring-[#5f817d]' : ''
                   }`}
                 >
                   <div className="relative">
@@ -497,23 +614,38 @@ export const DashboardPage: React.FC = () => {
                       FREE
                     </span>
                   </div>
-                  <div className="mt-2.5 line-clamp-1 text-xs font-bold text-[#3d3228]">
+                  <div
+                    title={tmpl.name}
+                    className="mt-2.5 truncate text-xs font-bold text-[#3d3228]"
+                  >
                     {tmpl.name}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      updateEventConfig({ templateName: tmpl.name });
-                      setTab('editor');
-                    }}
-                    className={`mt-2 h-8 w-full cursor-pointer rounded-lg text-xs font-semibold transition ${
-                      isSelected
-                        ? 'bg-[#5f817d] text-white'
-                        : 'bg-[#f4ede3] text-[#6d5949] hover:bg-[#5f817d] hover:text-white'
-                    }`}
-                  >
-                    {isSelected ? '✓ Active' : 'Use Free'}
-                  </button>
+                  <div className="mt-2 flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        updateEventConfig({
+                          templateUuid: tmpl.uuid,
+                          templateName: tmpl.name,
+                        });
+                        setTab('editor');
+                      }}
+                      className={`h-8 flex-1 cursor-pointer rounded-lg text-xs font-semibold transition ${
+                        isSelected
+                          ? 'bg-[#5f817d] text-white'
+                          : 'bg-[#f4ede3] text-[#6d5949] hover:bg-[#5f817d] hover:text-white'
+                      }`}
+                    >
+                      {isSelected ? '✓ Active' : 'Use Free'}
+                    </button>
+                    <Link
+                      to={`/templates/hero-preview?template=${tmpl.uuid}`}
+                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#e5dccf] bg-white text-[#6d5949] hover:border-[#9b7763]"
+                      title="Preview full screen"
+                    >
+                      <ExternalLink className="size-3.5" />
+                    </Link>
+                  </div>
                 </div>
               );
             })}

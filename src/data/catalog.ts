@@ -196,8 +196,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 2,
     description: STD_DESC_A,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/OFU6qtn6kYVYK61tNsOtbjom7ChqSOGMuGcVU3S7.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a1bbb3-699b-709a-bd46-9dcb6fc3eca7',
@@ -209,8 +208,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 3,
     description: STD_DESC_A,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/TIv98OvkVDoQut227p8D4TMeVtE1VekwqBsw96fS.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a1d069-4019-73a3-9abe-dce626ea095b',
@@ -222,8 +220,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 4,
     description: null,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/vjCExZw3LDIaL8ow3AGSJrLmymE53iuRomGj6EuZ.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a1d06b-952c-71fb-a4d7-7cb6785189b9',
@@ -235,8 +232,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 5,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/HPTBGz7GVhWDZBFrXnaQt0TXsY5INvaQj2Jekdfl.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a1d06d-2edf-735d-bec6-52f3bb7bec1e',
@@ -248,8 +244,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 6,
     description: null,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/AWiCwULVa9epaH22D3cPt1O9WRwhVnjU5KkCFVuI.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
 
   // Row 2: BORAN Series (6)
@@ -263,8 +258,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 1,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/dlt0AlqswKoHgpeSNOvoFK63nC1iyhmdBm0zLHZA.jpg',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a0128c-222f-718f-9fde-614776b8ba8a',
@@ -276,8 +270,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 2,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/7Cf7io9YjVj52SZaNmN4XZMgyT3ERUMR2fSBQmy2.jpg',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a0128c-2221-71ca-963a-91b85b13fecf',
@@ -289,8 +282,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 3,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/Fu51yaIeJDxJxvtOxoSgUZc320SZXa9QNRn6eKHZ.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a08ead-7922-73ba-afbf-530548a9ff53',
@@ -302,8 +294,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 4,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/AineY7lGNZmUOSHK5oLGzQnIGs7mDXBq6LaEKCDF.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a129bf-533c-73b7-bdb7-2806ba0dfe7c',
@@ -315,8 +306,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 5,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/ftJgAuxpBKkYgbSEO3E5PBwwww43zkFzMTKBVEro.jpg',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a11490-50fe-725b-9f93-1d74b568e11e',
@@ -328,8 +318,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 6,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/QljZEkv9Nuuprg4uWfyNdU0GCLQZhCJL9Lqe5TuK.jpg',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
 
   // Row 3: ROYAL Series (4)
@@ -343,8 +332,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 1,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/LZkIKZ1ntWONpmHG6Hl03puLeBeG6BF38lzvyouw.jpg',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a0cc2e-63f8-726d-9dd3-5d5c1e1498ba',
@@ -356,8 +344,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 2,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/k4kHe9uzOHpFMiYFY5cHtj1o1TcdOsfSiwKYl98x.jpg',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a0cc3d-b04c-7245-9357-e68e0cf55812',
@@ -369,8 +356,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 3,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/2lFalakSwQppVhF0nz8EcuuVQv89kBqeGrOdtXrY.jpg',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
   {
     uuid: '01a22a56-8b0d-7266-8c5f-9f540a55af0b',
@@ -382,8 +368,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 4,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/ESaFzDoxLnvpfXB6GbPmnhZytUszRINVKQpOFGNX.png',
-    galleryUrls: DEFAULT_GALLERY,
-    previewVideoUrl: DEFAULT_VIDEO,
+    galleryUrls: [],
   },
 
   // Signature Custom Series (6)
@@ -397,7 +382,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 1,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/6mfPXqe26h5dQMHguNDPGo9GtERJngaJaSUaVxeS.png',
-    galleryUrls: DEFAULT_GALLERY,
+    galleryUrls: [],
   },
   {
     uuid: '01a1ed76-7f49-73ce-ac3e-c6d36f59fafc',
@@ -409,7 +394,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 2,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/FvZd0bPD32u5gn7IXG7r0hhPGtKyRLI1yMpLLL51.png',
-    galleryUrls: DEFAULT_GALLERY,
+    galleryUrls: [],
   },
   {
     uuid: '01a17afd-ff7b-7155-9976-b1562878c1ee',
@@ -421,7 +406,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 3,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/9NYnmWsvgzFvpD4LxV1IzK8MVxy6xjugOFO7k8T1.jpg',
-    galleryUrls: DEFAULT_GALLERY,
+    galleryUrls: [],
   },
   {
     uuid: '01a14e07-0b5f-73f0-ad19-29fe1a943161',
@@ -433,7 +418,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 4,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/NAXM3isiiAeBy6x1gde0QjIUspc8YZqZkSyJQ7DJ.png',
-    galleryUrls: DEFAULT_GALLERY,
+    galleryUrls: [],
   },
   {
     uuid: '01a109c1-a94e-735a-8c8f-5c489ef9d871',
@@ -445,7 +430,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 5,
     description: STD_DESC_B,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/dMli7sHiKPPCbmqFHiOewyTo95Qo0qIgBlGcqtxc.png',
-    galleryUrls: DEFAULT_GALLERY,
+    galleryUrls: [],
   },
   {
     uuid: '01a0cc3a-43d8-72c6-92e0-cf2e87731e49',
@@ -457,7 +442,7 @@ export const DIGITAL_TEMPLATES: DigitalTemplate[] = [
     sortOrder: 6,
     description: `Signature Custom_ណ.ហ\n${STD_DESC_B}`,
     thumbnailUrl: 'https://images.bandithcardstore.com/templates/kbLHIi334kJPJT6wQjs9qWeuTtpOWNkauwFodxYY.png',
-    galleryUrls: DEFAULT_GALLERY,
+    galleryUrls: [],
   },
 ];
 

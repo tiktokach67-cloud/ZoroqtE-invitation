@@ -9,6 +9,7 @@ import {
   Images,
   PlayCircle,
   Send,
+  Smartphone,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -26,6 +27,7 @@ import {
   SITE_CONFIG,
   getCategoryName,
 } from '../data/catalog';
+import { HeroPreviewCard } from './HeroPreviewPage';
 
 export const TemplateDetailPage: React.FC = () => {
   const { uuid } = useParams();
@@ -36,18 +38,17 @@ export const TemplateDetailPage: React.FC = () => {
     DIGITAL_TEMPLATES.find((d) => d.uuid === uuid) || DIGITAL_TEMPLATES[0];
 
   const allPhotos = [template.thumbnailUrl, ...template.galleryUrls];
+  const [viewMode, setViewMode] = useState<'interactive' | 'photos'>('interactive');
   const [activeIdx, setActiveIdx] = useState(0);
   const [videoOpen, setVideoOpen] = useState(false);
 
   useEffect(() => {
     setActiveIdx(0);
     setVideoOpen(false);
+    setViewMode('interactive');
   }, [template.uuid]);
 
-  const related = DIGITAL_TEMPLATES.filter(
-    (d) => d.uuid !== template.uuid && !d.isCustom
-  ).slice(0, 3);
-
+  const related = DIGITAL_TEMPLATES.filter((d) => d.uuid !== template.uuid).slice(0, 3);
   const catLabel = getCategoryName(template.categorySlug, locale);
 
   return (
@@ -60,18 +61,45 @@ export const TemplateDetailPage: React.FC = () => {
         <span>{t.detail.backToTemplates}</span>
       </Link>
 
-      {/* Gallery Header */}
-      <div className="mt-7 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#8d745f] uppercase">
-          <Images className="size-4" />
-          <span>{t.detail.coverAndGallery}</span>
+      {/* Interactive Mode vs Cover Artwork Switcher */}
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center rounded-full border border-[#e6ddd1] bg-white p-1">
+          <button
+            type="button"
+            onClick={() => setViewMode('interactive')}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
+              viewMode === 'interactive'
+                ? 'bg-[#5f817d] text-white shadow-xs'
+                : 'text-[#6c5e52] hover:text-[#3d3228]'
+            }`}
+          >
+            <Smartphone className="size-3.5" />
+            <span>{locale === 'km' ? 'សាកល្បងគំរូផ្ទាល់' : 'Interactive Live Preview'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('photos')}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
+              viewMode === 'photos'
+                ? 'bg-[#9b7763] text-white shadow-xs'
+                : 'text-[#6c5e52] hover:text-[#3d3228]'
+            }`}
+          >
+            <Images className="size-3.5" />
+            <span>
+              {t.detail.coverAndGallery} ({allPhotos.length})
+            </span>
+          </button>
         </div>
-        <span className="text-xs text-[#9c8f82]">
-          {t.detail.previewPhotos(allPhotos.length)}
+
+        <span className="text-xs font-medium text-[#8d745f]">
+          {locale === 'km'
+            ? 'ចុច "បើកសំបុត្រ" នៅក្នុងទូរស័ព្ទខាងក្រោមដើម្បីសាកល្បងម៉ូតនេះផ្ទាល់!'
+            : 'Click "Open Invitation" inside the phone below to test this template live!'}
         </span>
       </div>
 
-      {/* Main Gallery Viewer Box (Matches step_71_shot_1_template_detail_ready.png) */}
+      {/* Main Viewer Box */}
       <div className="relative mt-3 overflow-hidden rounded-3xl border border-[#ece3d6] bg-white p-5 shadow-xs sm:p-8">
         {template.previewVideoUrl && (
           <button
@@ -84,46 +112,57 @@ export const TemplateDetailPage: React.FC = () => {
           </button>
         )}
 
-        <div className="relative mx-auto max-w-[380px]">
-          <SmartImage
-            src={allPhotos[activeIdx]}
-            alt={`${template.name} preview ${activeIdx + 1}`}
-            aspectClassName="aspect-[9/15.5] rounded-2xl shadow-md"
-          />
-        </div>
-
-        {/* Prev / Next Arrows */}
-        {allPhotos.length > 1 && (
+        {viewMode === 'interactive' ? (
+          <div className="flex justify-center py-2">
+            <div className="phone-shell">
+              <div className="phone-screen">
+                <div className="phone-island" />
+                <HeroPreviewCard embedded templateOverride={template.uuid} />
+              </div>
+            </div>
+          </div>
+        ) : (
           <>
-            <button
-              type="button"
-              onClick={() =>
-                setActiveIdx((i) => (i - 1 + allPhotos.length) % allPhotos.length)
-              }
-              aria-label="Previous photo"
-              className="absolute top-1/2 left-4 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#e6ddd2] bg-white/95 text-[#5a4a3e] shadow-sm transition hover:scale-105"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveIdx((i) => (i + 1) % allPhotos.length)}
-              aria-label="Next photo"
-              className="absolute top-1/2 right-4 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#e6ddd2] bg-white/95 text-[#5a4a3e] shadow-sm transition hover:scale-105"
-            >
-              <ChevronRight className="size-5" />
-            </button>
+            <div className="relative mx-auto max-w-[380px]">
+              <SmartImage
+                src={allPhotos[activeIdx]}
+                alt={`${template.name} preview ${activeIdx + 1}`}
+                aspectClassName="aspect-[9/15.5] rounded-2xl shadow-md"
+              />
+            </div>
+
+            {allPhotos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIdx((i) => (i - 1 + allPhotos.length) % allPhotos.length)
+                  }
+                  aria-label="Previous photo"
+                  className="absolute top-1/2 left-4 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#e6ddd2] bg-white/95 text-[#5a4a3e] shadow-sm transition hover:scale-105"
+                >
+                  <ChevronLeft className="size-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveIdx((i) => (i + 1) % allPhotos.length)}
+                  aria-label="Next photo"
+                  className="absolute top-1/2 right-4 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#e6ddd2] bg-white/95 text-[#5a4a3e] shadow-sm transition hover:scale-105"
+                >
+                  <ChevronRight className="size-5" />
+                </button>
+              </>
+            )}
+
+            <span className="absolute right-5 bottom-5 rounded-full bg-[#4a443f]/85 px-3 py-1 text-xs font-semibold text-white">
+              {activeIdx + 1} / {allPhotos.length}
+            </span>
           </>
         )}
-
-        {/* Counter Pill */}
-        <span className="absolute right-5 bottom-5 rounded-full bg-[#4a443f]/85 px-3 py-1 text-xs font-semibold text-white">
-          {activeIdx + 1} / {allPhotos.length}
-        </span>
       </div>
 
-      {/* Thumbnail Strip */}
-      {allPhotos.length > 1 && (
+      {/* Thumbnail Strip when viewing photos and multiple exist */}
+      {viewMode === 'photos' && allPhotos.length > 1 && (
         <div className="mt-3.5 flex items-center justify-center gap-2.5 overflow-x-auto py-1">
           {allPhotos.map((photo, idx) => (
             <button
@@ -142,7 +181,7 @@ export const TemplateDetailPage: React.FC = () => {
         </div>
       )}
 
-      {/* Details & Purchase Card */}
+      {/* Details & Free Action Card */}
       <div className="mt-8 grid grid-cols-1 gap-8 rounded-3xl border border-[#ece3d6] bg-white p-6 shadow-xs sm:p-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest text-[#9b7763] uppercase">
@@ -158,11 +197,10 @@ export const TemplateDetailPage: React.FC = () => {
             </span>
           </div>
 
-          {template.description && (
-            <p className="mt-4 whitespace-pre-line text-sm leading-[1.85] text-[#6d5f53]">
-              {template.description}
-            </p>
-          )}
+          <p className="mt-4 whitespace-pre-line text-sm leading-[1.85] text-[#6d5f53]">
+            {template.description ||
+              'Digital E-Invitation ជំនាន់ចុងក្រោយ ដែលរួមបញ្ចូលគ្នារវាងភាពទាន់សម័យ និង ភាពប្រណិត — បើកឱ្យប្រើប្រាស់ និងកែសម្រួលដោយឥតគិតថ្លៃ ១០០%។'}
+          </p>
         </div>
 
         <div className="flex flex-col justify-between rounded-2xl border border-[#efe7dc] bg-[#fdfaf5] p-6 lg:col-span-5">
@@ -204,7 +242,10 @@ export const TemplateDetailPage: React.FC = () => {
                     <span>{t.detail.watchVideo}</span>
                   </button>
                 )}
-                <Link to="/templates/hero-preview" className="lp-btn-outline flex-1">
+                <Link
+                  to={`/templates/hero-preview?template=${template.uuid}`}
+                  className="lp-btn-outline flex-1"
+                >
                   <ExternalLink className="size-4" />
                   <span>{t.detail.liveDemo}</span>
                 </Link>

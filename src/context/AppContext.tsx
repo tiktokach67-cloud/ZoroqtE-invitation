@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { DigitalTemplate, Locale, TRANSLATIONS } from '../data/catalog';
+import { DIGITAL_TEMPLATES, DigitalTemplate, Locale, TRANSLATIONS } from '../data/catalog';
 
 export interface AuthUser {
   name: string;
@@ -8,6 +8,10 @@ export interface AuthUser {
 }
 
 export interface CustomEventConfig {
+  templateUuid: string;
+  templateName: string;
+  monogramInitial: string;
+  monogramSecond: string;
   groomName: string;
   brideName: string;
   groomParents: string;
@@ -15,7 +19,9 @@ export interface CustomEventConfig {
   dateText: string;
   buddhistDateText: string;
   venueText: string;
-  templateName: string;
+  mapUrl: string;
+  abaAccountName: string;
+  abaAccountNumber: string;
 }
 
 export interface GuestEntry {
@@ -28,16 +34,81 @@ export interface GuestEntry {
   wish?: string;
 }
 
-const DEFAULT_EVENT: CustomEventConfig = {
+export const DEFAULT_EVENT: CustomEventConfig = {
+  templateUuid: DIGITAL_TEMPLATES[0].uuid,
+  templateName: DIGITAL_TEMPLATES[0].name,
+  monogramInitial: 'S',
+  monogramSecond: 'V',
   groomName: 'សុវណ្ណារា រិទ្ធីពល',
   brideName: 'ចាន់ សុភាវតី',
   groomParents: 'លោក សុវណ្ណ រិទ្ធី & លោកស្រី គឹម សុផល្លី',
   brideParents: 'លោក ចាន់ ដារា & លោកស្រី សេង សុភា',
   dateText: 'ថ្ងៃសៅរ៍ ទី១២ ខែធ្នូ ឆ្នាំ២០២៦',
   buddhistDateText: 'ត្រូវនឹងថ្ងៃ ៥កើត ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០',
-  venueText: 'វេលាម៉ោង ៥:០០ នាទីល្ងាចនៅ សួនអង្គរភោជនីយដ្ឋាន ស្ថិតនៅ ផ្លូវលេខ៦០, សង្កាត់ស្វាយដង្គំ, សៀមរាប',
-  templateName: 'PHKA_Blossom',
+  venueText:
+    'វេលាម៉ោង ៥:០០ នាទីល្ងាចនៅ សួនអង្គរភោជនីយដ្ឋាន ស្ថិតនៅ ផ្លូវលេខ៦០, សង្កាត់ស្វាយដង្គំ, សៀមរាប',
+  mapUrl: 'https://maps.google.com/?q=Siem+Reap+Road+60',
+  abaAccountName: 'SOVANNARA & SOPHEAVATEY',
+  abaAccountNumber: '010 889 888',
 };
+
+/**
+ * Unicode-safe compact Base64 URL encoding so shared links carry the selected template
+ * and edited Khmer/English event details to any guest's device without a database.
+ */
+export function encodeSharePayload(cfg: CustomEventConfig): string {
+  try {
+    const compact = {
+      u: cfg.templateUuid,
+      m1: cfg.monogramInitial,
+      m2: cfg.monogramSecond,
+      gn: cfg.groomName,
+      bn: cfg.brideName,
+      gp: cfg.groomParents,
+      bp: cfg.brideParents,
+      dt: cfg.dateText,
+      bd: cfg.buddhistDateText,
+      vn: cfg.venueText,
+      mp: cfg.mapUrl,
+      an: cfg.abaAccountName,
+      ac: cfg.abaAccountNumber,
+    };
+    const json = JSON.stringify(compact);
+    const b64 = btoa(unescape(encodeURIComponent(json)));
+    return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch {
+    return '';
+  }
+}
+
+export function decodeSharePayload(encoded: string | null): Partial<CustomEventConfig> | null {
+  if (!encoded) return null;
+  try {
+    let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const json = decodeURIComponent(escape(atob(b64)));
+    const p = JSON.parse(json);
+    const tmpl = DIGITAL_TEMPLATES.find((t) => t.uuid === p.u);
+    return {
+      templateUuid: p.u || DEFAULT_EVENT.templateUuid,
+      templateName: tmpl?.name || DEFAULT_EVENT.templateName,
+      monogramInitial: p.m1 ?? DEFAULT_EVENT.monogramInitial,
+      monogramSecond: p.m2 ?? DEFAULT_EVENT.monogramSecond,
+      groomName: p.gn ?? DEFAULT_EVENT.groomName,
+      brideName: p.bn ?? DEFAULT_EVENT.brideName,
+      groomParents: p.gp ?? DEFAULT_EVENT.groomParents,
+      brideParents: p.bp ?? DEFAULT_EVENT.brideParents,
+      dateText: p.dt ?? DEFAULT_EVENT.dateText,
+      buddhistDateText: p.bd ?? DEFAULT_EVENT.buddhistDateText,
+      venueText: p.vn ?? DEFAULT_EVENT.venueText,
+      mapUrl: p.mp ?? DEFAULT_EVENT.mapUrl,
+      abaAccountName: p.an ?? DEFAULT_EVENT.abaAccountName,
+      abaAccountNumber: p.ac ?? DEFAULT_EVENT.abaAccountNumber,
+    };
+  } catch {
+    return null;
+  }
+}
 
 const DEFAULT_GUESTS: GuestEntry[] = [
   {
@@ -115,7 +186,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [eventConfig, setEventConfig] = useState<CustomEventConfig>(() => {
     try {
       const raw = typeof window !== 'undefined' ? localStorage.getItem('zoroqt_event') : null;
-      return raw ? { ...DEFAULT_EVENT, ...JSON.parse(raw) } : DEFAULT_EVENT;
+      if (!raw) return DEFAULT_EVENT;
+      const parsed = JSON.parse(raw);
+      // Ensure templateUuid always matches templateName if migrated from earlier state
+      if (!parsed.templateUuid && parsed.templateName) {
+        const match = DIGITAL_TEMPLATES.find((t) => t.name === parsed.templateName);
+        if (match) parsed.templateUuid = match.uuid;
+      }
+      return { ...DEFAULT_EVENT, ...parsed };
     } catch {
       return DEFAULT_EVENT;
     }
@@ -148,7 +226,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         .split('@')[0]
         .replace(/[._-]+/g, ' ')
         .replace(/\b\w/g, (c) => c.toUpperCase()) ||
-      'Zoroqt Admin';
+      'Zoroqt Studio';
     const nextUser: AuthUser = {
       name: derivedName,
       email,
@@ -174,6 +252,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const updateEventConfig = (patch: Partial<CustomEventConfig>) => {
     setEventConfig((prev) => {
       const next = { ...prev, ...patch };
+      if (patch.templateUuid && !patch.templateName) {
+        const found = DIGITAL_TEMPLATES.find((t) => t.uuid === patch.templateUuid);
+        if (found) next.templateName = found.name;
+      } else if (patch.templateName && !patch.templateUuid) {
+        const found = DIGITAL_TEMPLATES.find((t) => t.name === patch.templateName);
+        if (found) next.templateUuid = found.uuid;
+      }
       try {
         localStorage.setItem('zoroqt_event', JSON.stringify(next));
       } catch {
@@ -181,6 +266,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return next;
     });
+  };
+
+  const useTemplateFree = (tmpl: DigitalTemplate) => {
+    updateEventConfig({ templateUuid: tmpl.uuid, templateName: tmpl.name });
+    if (!user) {
+      login('creator@zoroqte-invitation.com', 'Zoroqt Studio');
+    }
+    setBuyTemplate(null);
   };
 
   const addGuest = (guest: Omit<GuestEntry, 'id'>) => {
@@ -205,14 +298,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return next;
     });
-  };
-
-  const useTemplateFree = (tmpl: DigitalTemplate) => {
-    updateEventConfig({ templateName: tmpl.name });
-    if (!user) {
-      login('creator@zoroqte-invitation.com', 'Zoroqt Studio');
-    }
-    setBuyTemplate(null);
   };
 
   useEffect(() => {

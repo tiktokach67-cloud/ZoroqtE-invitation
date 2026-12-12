@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ImagePlus, Pencil, Upload } from 'lucide-react';
 import { FeatureIllustration } from '../components/BrandAssets';
@@ -22,6 +22,15 @@ import { HeroPreviewCard } from './HeroPreviewPage';
 
 export const HomePage: React.FC = () => {
   const { locale, t } = useApp();
+  const [heroTemplateUuid, setHeroTemplateUuid] = useState<string>(DIGITAL_TEMPLATES[0].uuid);
+
+  const heroQuickTemplates = [
+    DIGITAL_TEMPLATES[0], // PHKA_Blossom
+    DIGITAL_TEMPLATES[3], // PHKA_Violet
+    DIGITAL_TEMPLATES[6], // BORAN_Angkor
+    DIGITAL_TEMPLATES[7], // BORAN_Pkachan
+    DIGITAL_TEMPLATES[13], // ROYAL_Crown
+  ];
 
   const row1 = DIGITAL_TEMPLATES.filter((d) => !d.isCustom && d.storefrontRow === 1);
   const row2 = DIGITAL_TEMPLATES.filter((d) => !d.isCustom && d.storefrontRow === 2);
@@ -65,16 +74,37 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Center Interactive Phone Mockup */}
-          <div className="flex justify-center lg:col-span-4">
+          {/* Center Interactive Phone Mockup with Quick Theme Switcher */}
+          <div className="flex flex-col items-center justify-center lg:col-span-4">
             <div className="relative flex items-center justify-center">
               <div className="pointer-events-none absolute -inset-6 rounded-full bg-[#c8a960]/15 blur-2xl" />
               <div className="phone-shell">
                 <div className="phone-screen">
                   <div className="phone-island" />
-                  <HeroPreviewCard embedded />
+                  <HeroPreviewCard embedded templateOverride={heroTemplateUuid} />
                 </div>
               </div>
+            </div>
+
+            {/* Quick Interactive Theme Switcher Pills below Phone */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
+              {heroQuickTemplates.map((qt) => {
+                const active = heroTemplateUuid === qt.uuid;
+                return (
+                  <button
+                    key={qt.uuid}
+                    type="button"
+                    onClick={() => setHeroTemplateUuid(qt.uuid)}
+                    className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                      active
+                        ? 'bg-[#9b7763] text-white shadow-xs'
+                        : 'border border-[#dfd5c6] bg-white/85 text-[#5e4e40] hover:bg-white'
+                    }`}
+                  >
+                    {qt.name.replace('_', ' ')}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
